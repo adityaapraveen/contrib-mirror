@@ -1,0 +1,27 @@
+name: Mirror contributions
+on:
+  schedule:
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: contribution-mirror
+
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Update mirror
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git config user.name adityaapraveen
+          git config user.email 53767910+adityaapraveen@users.noreply.github.com
+          python3 .github/mirror.py
+          git push
